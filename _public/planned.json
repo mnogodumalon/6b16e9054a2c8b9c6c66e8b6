@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "pages": [
+    {
+      "slug": "entwuerfe-abstimmung",
+      "component": "designed/EntwuerfeAbstimmung",
+      "title": "Stadtpark: Entwürfe ansehen und abstimmen",
+      "endpoints": [
+        {
+          "entity": "entwuerfe_stadtpark",
+          "op": "list",
+          "fields": [
+            "titel",
+            "planungsbuero",
+            "kurzbeschreibung",
+            "bild",
+            "reihenfolge"
+          ]
+        },
+        {
+          "entity": "abstimmung_und_fragebogen",
+          "op": "create",
+          "fields": [
+            "erster_favorit",
+            "zweiter_favorit",
+            "nutzungshaeufigkeit",
+            "grund_nichtnutzung",
+            "begleitung",
+            "altersgruppe_kinder",
+            "wuensche",
+            "eigene_altersgruppe",
+            "postleitzahl"
+          ],
+          "typed": [
+            "nutzungshaeufigkeit",
+            "grund_nichtnutzung",
+            "begleitung",
+            "altersgruppe_kinder",
+            "wuensche",
+            "eigene_altersgruppe",
+            "postleitzahl"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "zwischenstand",
+      "component": "designed/Zwischenstand",
+      "title": "Zwischenstand der Abstimmung",
+      "endpoints": [
+        {
+          "entity": "entwuerfe_stadtpark",
+          "op": "list",
+          "fields": [
+            "titel",
+            "planungsbuero",
+            "bild",
+            "reihenfolge"
+          ]
+        },
+        {
+          "entity": "abstimmung_und_fragebogen",
+          "op": "list",
+          "fields": [
+            "erster_favorit",
+            "zweiter_favorit"
+          ]
+        }
+      ]
+    }
+  ]
+}

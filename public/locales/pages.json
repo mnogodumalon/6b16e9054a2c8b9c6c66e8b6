@@ -1,0 +1,30 @@
+{
+  "pages": {
+    "en": {
+      "Abgegebene Stimmen": "Votes Cast",
+      "Abstimmung teilen": "Share Vote",
+      "Altersgruppe": "Age Group",
+      "Altersgruppen": "Age Groups",
+      "Balken je Entwurf, ohne Freitexte.": "Bars per draft, excluding free-text comments.",
+      "Beteiligung": "Participation",
+      "Bürgerinnen und Bürger stimmen anonym ab — ohne Namen und E-Mail.": "Citizens vote anonymously — no name or email.",
+      "Entwurf": "Draft",
+      "Erster und zweiter Favorit zusammen · Stand {0}": "First and second favorite combined · As of {0}",
+      "Geschlossen (1.–28. Februar)": "Closed (Feb 1–28)",
+      "Läuft bis 28. Februar": "Runs until Feb 28",
+      "Neuer Entwurf": "New Draft",
+      "Neueste Wünsche": "Latest Comments",
+      "Noch keine Freitexte eingegangen.": "No free-text comments received yet.",
+      "Noch keine Stimmen abgegeben — teile den Link zur Abstimmung.": "No votes cast yet — share the voting link.",
+      "Nutzung": "Usage",
+      "Parknutzung": "Park Usage",
+      "Startet am 1. Februar": "Starts on Feb 1",
+      "Stimmen je Entwurf": "Votes per Draft",
+      "Wünsche zum Lesen": "Comments to Read",
+      "Zwischenstand öffentlich": "Interim Results Public",
+      "{0} Stimmen sind eingegangen, {1} Beiträge mit Wünschen warten auf dich.": "{0} votes have been received, {1} submissions with comments are waiting for you.",
+      "{0} Stimmen sind eingegangen.": "{0} votes have been received."
+    }
+  },
+  "v": 1
+}

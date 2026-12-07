@@ -1,0 +1,277 @@
+{
+  "version": 1,
+  "language": "de",
+  "understanding": {
+    "summary": "Der Stadtpark wird per Bürgerbeteiligung neu gestaltet. Die fünf Entwürfe der Planungsbüros (mit Bild und Kurzbeschreibung) pflegt ihr im System. Auf einer öffentlichen Seite sehen Bürgerinnen und Bürger die Entwürfe, wählen bis zu zwei Favoriten und beantworten anonym einen kurzen Fragebogen: Parknutzung, Grund bei „Nie“, Begleitung (mehrere möglich), Altersgruppe der Kinder bei „Mit Kindern“, Wünsche, eigene Altersgruppe und Postleitzahl, alles Weitere freiwillig. Eine zweite öffentliche Seite zeigt den Zwischenstand als Balken je Entwurf. Die Freitexte lest ihr nur intern. Die Beteiligung läuft vom 1. bis 28. Februar, danach ist die Abstimmung geschlossen.",
+    "outside_users": [
+      {
+        "who": "Bürgerinnen und Bürger",
+        "does": "sehen die Entwürfe, stimmen für bis zu zwei Favoriten und füllen den anonymen Fragebogen aus"
+      },
+      {
+        "who": "Interessierte Öffentlichkeit",
+        "does": "sehen den Zwischenstand der Stimmen je Entwurf als Balken"
+      }
+    ],
+    "roles": [
+      "Mitarbeitende der Stadtverwaltung (pflegen Entwürfe, werten Ergebnisse und Freitexte aus)"
+    ],
+    "main_tasks": [
+      "Entwürfe mit Bild und Beschreibung pflegen",
+      "Abstimmung und Fragebogen öffentlich bereitstellen",
+      "Zwischenstand als Balken öffentlich zeigen",
+      "Freitexte intern lesen und auswerten",
+      "Beteiligung nach dem 28. Februar schließen"
+    ],
+    "platform_roles": [
+      {
+        "persona": "Mitarbeitende der Stadtverwaltung",
+        "role": "datenverarbeitung",
+        "apps": [
+          "entwuerfe_stadtpark",
+          "abstimmung_und_fragebogen"
+        ]
+      }
+    ],
+    "wish_kind": "plain",
+    "wish_signals": []
+  },
+  "flows": [],
+  "public_pages": [
+    {
+      "slug": "entwuerfe-abstimmung",
+      "purpose": "Bürgerinnen und Bürger sehen die Entwürfe mit Bild und Kurzbeschreibung, wählen einen ersten und optional einen zweiten Favoriten und füllen danach den anonymen Fragebogen aus. Namen und E-Mails werden nicht erfasst. Nur nach „Nie“ wird der Grund gefragt, nur nach „Mit Kindern“ die Altersgruppe der Kinder. Wünsche, eigene Altersgruppe und Postleitzahl sind freiwillig.",
+      "designed": true,
+      "publish": true,
+      "lists": [
+        {
+          "entity": "entwuerfe_stadtpark",
+          "columns": [
+            "titel",
+            "planungsbuero",
+            "kurzbeschreibung",
+            "bild",
+            "reihenfolge"
+          ],
+          "filter": null,
+          "max_records": null
+        }
+      ],
+      "creates": [
+        {
+          "entity": "abstimmung_und_fragebogen",
+          "fields": {
+            "erster_favorit": "picked",
+            "zweiter_favorit": "picked",
+            "nutzungshaeufigkeit": "user",
+            "grund_nichtnutzung": "user",
+            "begleitung": "user",
+            "altersgruppe_kinder": "user",
+            "wuensche": "user",
+            "eigene_altersgruppe": "user",
+            "postleitzahl": "user"
+          },
+          "fixed": {},
+          "multiple": false,
+          "show_when": [
+            {
+              "field": "grund_nichtnutzung",
+              "when": "nutzungshaeufigkeit",
+              "values": [
+                "nie"
+              ],
+              "op": "in",
+              "unheld": ""
+            },
+            {
+              "field": "altersgruppe_kinder",
+              "when": "begleitung",
+              "values": [
+                "mit_kindern"
+              ],
+              "op": "in",
+              "unheld": ""
+            }
+          ],
+          "previews": [],
+          "derived": []
+        }
+      ],
+      "visitor_fields": [],
+      "page_sets": [],
+      "record_key": {},
+      "editable": {},
+      "edit_own": false,
+      "link_param": null,
+      "door_per_record": null,
+      "vote": null,
+      "entry": {
+        "entity": "abstimmung_und_fragebogen",
+        "fields": [
+          {
+            "key": "zweiter_favorit",
+            "required": false,
+            "pick": {
+              "entity": "entwuerfe_stadtpark",
+              "title": "titel"
+            }
+          },
+          {
+            "key": "nutzungshaeufigkeit",
+            "required": true
+          },
+          {
+            "key": "grund_nichtnutzung",
+            "required": false,
+            "when": {
+              "field": "nutzungshaeufigkeit",
+              "values": [
+                "nie"
+              ],
+              "op": "in"
+            }
+          },
+          {
+            "key": "begleitung",
+            "required": false
+          },
+          {
+            "key": "altersgruppe_kinder",
+            "required": false,
+            "when": {
+              "field": "begleitung",
+              "values": [
+                "mit_kindern"
+              ],
+              "op": "in"
+            }
+          },
+          {
+            "key": "wuensche",
+            "required": false
+          },
+          {
+            "key": "eigene_altersgruppe",
+            "required": false
+          },
+          {
+            "key": "postleitzahl",
+            "required": false
+          }
+        ],
+        "linkRef": null,
+        "shownRef": "erster_favorit",
+        "subject": {
+          "entity": "entwuerfe_stadtpark",
+          "parentRef": null,
+          "mode": "all",
+          "conditions": [],
+          "maxRecords": null,
+          "title": "titel",
+          "body": [
+            "planungsbuero",
+            "kurzbeschreibung",
+            "reihenfolge"
+          ],
+          "scopedByDoor": false
+        },
+        "keyField": null,
+        "deviceFields": [],
+        "entries": null,
+        "reads": {
+          "entwuerfe_stadtpark": []
+        },
+        "unheld": [
+          {
+            "id": "favoriten-verschieden",
+            "kind": "custom",
+            "why": "the page does not check this rule before sending"
+          }
+        ],
+        "systemFields": [],
+        "multiRef": null,
+        "parent": null,
+        "children": null,
+        "previews": [],
+        "overview": null,
+        "choices": []
+      },
+      "brief": "# Public page `entwuerfe-abstimmung`\nBürgerinnen und Bürger sehen die Entwürfe mit Bild und Kurzbeschreibung, wählen einen ersten und optional einen zweiten Favoriten und füllen danach den anonymen Fragebogen aus. Namen und E-Mails werden nicht erfasst. Nur nach „Nie“ wird der Grund gefragt, nur nach „Mit Kindern“ die Altersgruppe der Kinder. Wünsche, eigene Altersgruppe und Postleitzahl sind freiwillig.\n\n## Lists (declare exactly these in the surface)\n- `entwuerfe_stadtpark`: columns `titel`, `planungsbuero`, `kurzbeschreibung`, `bild`, `reihenfolge`\n\n## Creates (declare exactly these in the surface)\n- `abstimmung_und_fragebogen`: visitor fields `erster_favorit`, `zweiter_favorit`, `nutzungshaeufigkeit`, `grund_nichtnutzung`, `begleitung`, `altersgruppe_kinder`, `wuensche`, `eigene_altersgruppe`, `postleitzahl`\n\n## Availability — mechanical, write nothing for it\nA picker (`useRecordSearch`) never offers a record another record already takes (a booked slot) — the layer leaves it out. To SHOW booked periods, call `useOccupancy(port, '<entity>')` and hand `blocked` to AvailabilityRangePicker; the integration gives the page exactly that read (dates or the reference, never who booked). Never declare a list of bookings with names or contacts to work availability out yourself.\n\nPublish: never from here — every page starts as a draft; the owner publishes it under Verwaltung → Öffentliche Seiten after the build (the plan wishes it published)\n"
+    },
+    {
+      "slug": "zwischenstand",
+      "purpose": "Zeigt als Balken, wie viele Stimmen jeder Entwurf als erster und als zweiter Favorit hat. Freitexte und Fragebogenantworten werden nicht gezeigt.",
+      "designed": true,
+      "publish": true,
+      "lists": [
+        {
+          "entity": "entwuerfe_stadtpark",
+          "columns": [
+            "titel",
+            "planungsbuero",
+            "bild",
+            "reihenfolge"
+          ],
+          "filter": null,
+          "max_records": null
+        },
+        {
+          "entity": "abstimmung_und_fragebogen",
+          "columns": [
+            "erster_favorit",
+            "zweiter_favorit"
+          ],
+          "filter": null,
+          "max_records": null
+        }
+      ],
+      "creates": [],
+      "visitor_fields": [],
+      "page_sets": [],
+      "record_key": {},
+      "editable": {},
+      "edit_own": false,
+      "link_param": null,
+      "door_per_record": null,
+      "vote": null,
+      "entry": null,
+      "brief": "# Public page `zwischenstand`\nZeigt als Balken, wie viele Stimmen jeder Entwurf als erster und als zweiter Favorit hat. Freitexte und Fragebogenantworten werden nicht gezeigt.\n\n## Your hook — import it, never rebuild what it owns\n`import { useZwischenstandPage } from '@/lib/journey/pages/Zwischenstand';` — loading through the page's door, the forms, the choices, the links between the records of one send, the key and the device code, computed values, the draft, the send and the sent state are GENERATED from this plan. Write ONLY the surface from the blocks (`PublicShell`, one card or `IntentWizardShell` + `WizardStep` + `StepNav`, `Bound`, `ChoiceGroup`, `ChoiceChecks`, `ListEntries`, `SummaryStep`, `SuccessStep`) and the words. Write NO surface fragment: the declaration comes from the plan.\n- `const page = useZwischenstandPage();` — `page.state`: loading · unavailable · missing-link · open · sent\n- shows `entwuerfe_stadtpark` (`page.lists.entwuerfe_stadtpark.records`, columns `titel`, `planungsbuero`, `bild`, `reihenfolge`) — read values with `fieldText(r, key)` from '@/lib/journey'\n- shows `abstimmung_und_fragebogen` (`page.lists.abstimmung_und_fragebogen.records`, columns `erster_favorit`, `zweiter_favorit`) — read values with `fieldText(r, key)` from '@/lib/journey'\n- send: `await page.send()` (false = a field is missing, its error stands at the field); after it `page.state === 'sent'`, `page.sent.sent` holds the answers as sent, `page.another()` starts again\n- Never call useStepForm, useJourneySubmit, useLiveList, useRecordSearch, createPublicPort, usePublicPage, never import '@/lib/publicClient', never fetch — check-public refuses them next to the hook.\n"
+    }
+  ],
+  "tools": [
+    {
+      "id": "stimme-ausserhalb-zeitraum-entfernen",
+      "purpose": "Läuft bei jeder neuen Stimme mit Fragebogen und löscht sie, wenn der Eingang nicht zwischen dem 1. und 28. Februar liegt. Die Uhrzeit des Eingangs kommt von der Serveruhr. So ist die Abstimmung nach dem 28. Februar geschlossen."
+    }
+  ],
+  "covered_by_platform": [
+    {
+      "wish": "Entwürfe im System pflegen",
+      "feature": "record_form"
+    },
+    {
+      "wish": "Freitexte intern lesen",
+      "feature": "list_page"
+    },
+    {
+      "wish": "Stimmen je Entwurf intern zählen",
+      "feature": "distribution_view"
+    }
+  ],
+  "ownership": {},
+  "dashboard": {
+    "focus": [
+      "Anzahl abgegebener Stimmen",
+      "Stimmen je Entwurf (erster und zweiter Favorit)",
+      "Neueste Freitexte (Wünsche) zum internen Lesen",
+      "Verteilung der Parknutzung und der Altersgruppen"
+    ],
+    "hints": [
+      "Die Umfrage ist anonym: keine Namen, keine E-Mails",
+      "Beteiligung nur vom 1. bis 28. Februar"
+    ],
+    "views": [],
+    "writes": [],
+    "wishes": []
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "EntwuerfeStadtparkDialog.tsx": {
+    "kurzbeschreibung": "Worum geht es im Entwurf?",
+    "reihenfolge": "z. B. 1",
+    "titel": "z. B. Parkoase Süd",
+    "planungsbuero": "z. B. Grünraum Planung GmbH"
+  },
+  "AbstimmungUndFragebogenDialog.tsx": {
+    "erster_favorit": "Welcher Entwurf gefällt dir?",
+    "zweiter_favorit": "Welcher Entwurf noch?",
+    "grund_nichtnutzung": "Was hält dich ab?",
+    "wuensche": "Was wünschst du dir?",
+    "postleitzahl": "z. B. 80331"
+  }
+}

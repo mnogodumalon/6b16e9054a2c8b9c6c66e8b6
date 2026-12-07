@@ -1,0 +1,16 @@
+{
+  "entities": {
+    "Entwürfe Stadtpark": {
+      "placeholders_set": 4,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten ohne Datums- oder Preisfelder, daher keine Formeln und keine sinnvollen Standardwerte."
+    },
+    "Abstimmung und Fragebogen": {
+      "placeholders_set": 5,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Fragebogen ohne Datums- oder Preisfelder, daher keine Formeln und keine sinnvollen Standardwerte."
+    }
+  }
+}
